@@ -1,0 +1,15 @@
+---
+interface Props {
+  title?: string;
+  tagline?: string;
+  align?: 'start' | 'center' | 'end';
+}
+const { title = '', tagline = '', align = 'center' } = Astro.props;
+---
+<section class={`header header--${align}`}>
+  <div class="container">
+    <h1 class="header__title">{title}</h1>
+    {tagline && <p class="header__tagline">{tagline}</p>}
+    <slot />
+  </div>
+</section>
